@@ -70,7 +70,7 @@ class HomeListFragment : EngineFragment<FragmentHomeListBinding>(R.layout.fragme
                     }
                 }
             }
-            R.id.image.onClick {
+            R.id.ivEvent.onClick {
                 toast("点击: 活动页面")
             }
             R.id.item.onClick {

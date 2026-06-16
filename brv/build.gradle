@@ -1,15 +1,16 @@
-
-apply plugin: "com.android.library"
-apply plugin: "kotlin-android"
-apply plugin: "kotlin-kapt"
-apply plugin: 'org.jetbrains.dokka'
-
+plugins {
+    id 'com.android.library'
+    id 'com.android.legacy-kapt'
+    id 'org.jetbrains.dokka'
+}
 
 android {
-    compileSdkVersion 30
+    namespace 'com.drake.brv'
+    compileSdk 35
+
     defaultConfig {
-        minSdkVersion 19
-        targetSdkVersion 30
+        minSdk 19
+        targetSdk 33
         versionCode 1
         versionName "1.0"
         multiDexEnabled true
@@ -23,13 +24,17 @@ android {
         }
     }
 
-    dokkaHtml {
+    buildFeatures {
+        dataBinding = true
+    }
+}
+
+dokka {
+    dokkaPublications.html {
         outputDirectory.set(file("$rootDir/docs/api"))
         suppressInheritedMembers.set(true)
         moduleName.set("BRV")
     }
-
-    buildFeatures.dataBinding = true
 }
 
 dependencies {
@@ -37,7 +42,7 @@ dependencies {
 
     compileOnly "androidx.recyclerview:recyclerview:$rv_version"
     api "com.github.liangjingkanji:StateLayout:1.4.2"
-    api 'io.github.scwang90:refresh-layout-kernel:2.0.5'
-    api 'io.github.scwang90:refresh-header-material:2.0.5'
-    api 'io.github.scwang90:refresh-footer-classics:2.0.5'
+    api 'io.github.scwang90:refresh-layout-kernel:3.0.0-alpha'
+    api 'io.github.scwang90:refresh-header-material:3.0.0-alpha'
+    api 'io.github.scwang90:refresh-footer-classics:3.0.0-alpha'
 }

@@ -178,7 +178,7 @@ open class PageRefreshLayout : SmartRefreshLayout, OnRefreshLoadMoreListener {
 
             mEnableLoadMoreWhenContentNotFull = false
             mEnableLoadMoreWhenContentNotFull = attributes.getBoolean(
-                R.styleable.SmartRefreshLayout_srlEnableLoadMoreWhenContentNotFull,
+                com.scwang.smart.refresh.layout.kernel.R.styleable.SmartRefreshLayout_srlEnableLoadMoreWhenContentNotFull,
                 mEnableLoadMoreWhenContentNotFull
             )
 
